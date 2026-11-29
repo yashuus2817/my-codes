@@ -48,14 +48,12 @@ class MyCodesTests(unittest.TestCase):
 
         index = load_index()
         self.assertIn("1", index)
-        self.assertTrue(code_exists(1))
-        self.assertFalse(code_exists(2))
+        # All 9 entries should exist as files now
+        for code_id in range(1, 10):
+            self.assertTrue(code_exists(code_id), f"Code {code_id} should exist")
 
         self.assertEqual(get_code(1), get_code("1"))
         self.assertIn("import pandas as pd", get_code(1))
-
-        with self.assertRaises(FileNotFoundError):
-            get_code(2)
 
         with self.assertRaises(KeyError):
             get_code(999)
@@ -64,19 +62,21 @@ class MyCodesTests(unittest.TestCase):
         stdout = io.StringIO()
         with redirect_stdout(stdout):
             all_items = list_codes()
-        self.assertEqual(set(all_items.keys()), {"1", "2"})
-        self.assertTrue(all_items["1"]["available"])
-        self.assertFalse(all_items["2"]["available"])
-        self.assertIn("[1] Addition", stdout.getvalue())
+        self.assertEqual(set(all_items.keys()), {str(i) for i in range(1, 10)})
+        for code_id in all_items:
+            self.assertTrue(all_items[code_id]["available"])
+        self.assertIn("[1] Student Performance", stdout.getvalue())
 
-        by_tag = list_codes(tag="basics", quiet=True)
-        self.assertEqual(list(by_tag.keys()), ["1"])
+        by_tag = list_codes(tag="regression", quiet=True)
+        self.assertIn("2", by_tag)
+        self.assertIn("3", by_tag)
 
-        by_category = list_codes(category="basic python", quiet=True)
-        self.assertEqual(set(by_category.keys()), {"1", "2"})
+        by_category = list_codes(category="ML Lab", quiet=True)
+        self.assertEqual(set(by_category.keys()), {str(i) for i in range(1, 10)})
 
-        matches = search_codes("even")
-        self.assertEqual(list(matches.keys()), ["2"])
+        matches = search_codes("clustering")
+        self.assertIn("7", matches)
+        self.assertIn("8", matches)
 
     def test_configure_remote_github_and_master_fallback(self) -> None:
         remote_index = {
@@ -151,8 +151,10 @@ class MyCodesTests(unittest.TestCase):
             first = export_codes(dest)
             self.assertIn("index.json", first["exported"])
             self.assertIn("codes/1.py", first["exported"])
-            self.assertIn("codes/2.py", first["missing"])
+            self.assertIn("codes/7.py", first["exported"])
+            self.assertEqual(first["missing"], [])
             self.assertTrue((dest / "codes" / "1.py").is_file())
+            self.assertTrue((dest / "codes" / "9.py").is_file())
 
             second = export_codes(dest, overwrite=False)
             self.assertEqual(second["exported"], [])
@@ -166,13 +168,20 @@ class MyCodesTests(unittest.TestCase):
         with redirect_stdout(stdout):
             rc = main(["list"])
         self.assertEqual(rc, 0)
-        self.assertIn("[1] Addition", stdout.getvalue())
+        self.assertIn("[1] Student Performance", stdout.getvalue())
+        self.assertIn("[9] Exp-9", stdout.getvalue())
 
         stdout = io.StringIO()
         with redirect_stdout(stdout):
             rc = main(["get", "1"])
         self.assertEqual(rc, 0)
         self.assertIn("import pandas as pd", stdout.getvalue())
+
+        stdout = io.StringIO()
+        with redirect_stdout(stdout):
+            rc = main(["search", "ARIMA"])
+        self.assertEqual(rc, 0)
+        self.assertIn("[9]", stdout.getvalue())
 
         with tempfile.TemporaryDirectory() as tmp:
             out_file = Path(tmp) / "saved.py"

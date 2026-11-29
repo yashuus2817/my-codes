@@ -1,18 +1,74 @@
 {
   "1": {
-    "name": "Addition",
-    "description": "Addition of two numbers",
-    "category": "Basic Python",
+    "name": "Student Performance - Data Loading",
+    "description": "Load and preview student performance dataset using pandas",
+    "category": "ML Lab",
     "language": "python",
-    "tags": ["addition", "basics"],
+    "tags": ["pandas", "data-loading", "csv", "EDA"],
     "file": "codes/1.py"
   },
   "2": {
-    "name": "Even or Odd",
-    "description": "Check even or odd",
-    "category": "Basic Python",
+    "name": "Exp-2: Multiple Linear Regression",
+    "description": "Multiple linear regression with statsmodels and sklearn on student performance data",
+    "category": "ML Lab",
     "language": "python",
-    "tags": ["even", "odd"],
+    "tags": ["regression", "linear-regression", "statsmodels", "sklearn"],
     "file": "codes/2.py"
+  },
+  "3": {
+    "name": "Exp-3: Polynomial Regression",
+    "description": "Polynomial regression with feature engineering, train-test split, and model evaluation",
+    "category": "ML Lab",
+    "language": "python",
+    "tags": ["regression", "polynomial", "feature-engineering", "sklearn"],
+    "file": "codes/3.py"
+  },
+  "4": {
+    "name": "Exp-4: Stepwise Regression",
+    "description": "Stepwise variable selection for regression using p-values and significance testing",
+    "category": "ML Lab",
+    "language": "python",
+    "tags": ["regression", "stepwise", "variable-selection", "statsmodels"],
+    "file": "codes/4.py"
+  },
+  "5": {
+    "name": "Exp-5: Decision Tree Classifier",
+    "description": "Decision tree classification with GridSearchCV hyperparameter tuning",
+    "category": "ML Lab",
+    "language": "python",
+    "tags": ["classification", "decision-tree", "GridSearchCV", "sklearn"],
+    "file": "codes/5.py"
+  },
+  "6": {
+    "name": "Exp-6: Gradient Descent",
+    "description": "Implement gradient descent algorithm for optimization from scratch",
+    "category": "ML Lab",
+    "language": "python",
+    "tags": ["gradient-descent", "optimization", "numpy", "algorithm"],
+    "file": "codes/6.py"
+  },
+  "7": {
+    "name": "Exp-7: K-Means Clustering",
+    "description": "K-Means clustering with StandardScaler preprocessing",
+    "category": "ML Lab",
+    "language": "python",
+    "tags": ["clustering", "kmeans", "unsupervised", "sklearn"],
+    "file": "codes/7.py"
+  },
+  "8": {
+    "name": "Exp-8: Hierarchical Clustering",
+    "description": "Hierarchical/agglomerative clustering with dendrograms and visualization",
+    "category": "ML Lab",
+    "language": "python",
+    "tags": ["clustering", "hierarchical", "dendrogram", "matplotlib"],
+    "file": "codes/8.py"
+  },
+  "9": {
+    "name": "Exp-9: ARIMA Time Series",
+    "description": "ARIMA model for time series forecasting with statsmodels",
+    "category": "ML Lab",
+    "language": "python",
+    "tags": ["time-series", "ARIMA", "forecasting", "statsmodels"],
+    "file": "codes/9.py"
   }
 }
