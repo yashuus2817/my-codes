@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "my-codes01"
+version = "0.1.0"
+description = "Retrieve indexed Python code snippets from the my-codes repository."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [
+  { name = "yashuus2817" },
+]
+keywords = ["snippets", "python", "codes", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/yashuus2817/my-codes"
+Repository = "https://github.com/yashuus2817/my-codes"
+Issues = "https://github.com/yashuus2817/my-codes/issues"
+
+[project.scripts]
+my-codes = "my_codes.cli:main"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/codes",
+  "/index.json",
+  "/tests",
+  "/pyproject.toml",
+  "/README.md",
+  "/LICENSE",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/my_codes"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"index.json" = "my_codes/_bundled/index.json"
+"codes" = "my_codes/_bundled/codes"
