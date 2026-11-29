@@ -4,54 +4,136 @@ import io
 import json
 import tempfile
 import unittest
+import urllib.error
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
-from my_codes import (
+from mycodes import (
     code_exists,
+    configure,
     export_codes,
     get_code,
+    get_config,
     get_data_root,
     list_codes,
     load_index,
+    reset_config,
     search_codes,
 )
-from my_codes.cli import main
+from mycodes.cli import main
+
+
+class _FakeResponse:
+    def __init__(self, text: str) -> None:
+        self._data = text.encode("utf-8")
+
+    def read(self) -> bytes:
+        return self._data
+
+    def __enter__(self) -> _FakeResponse:
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        return None
 
 
 class MyCodesTests(unittest.TestCase):
-    def test_repo_index_and_get_code(self) -> None:
+    def tearDown(self) -> None:
+        reset_config()
+
+    def test_repo_index_and_get_code_int_or_str(self) -> None:
         root = get_data_root()
         self.assertTrue((root / "index.json").is_file())
 
         index = load_index()
         self.assertIn("1", index)
-        self.assertTrue(code_exists("1"))
-        self.assertFalse(code_exists("2"))
+        self.assertTrue(code_exists(1))
+        self.assertFalse(code_exists(2))
 
-        code_1 = get_code("1")
-        self.assertIn("import pandas as pd", code_1)
+        self.assertEqual(get_code(1), get_code("1"))
+        self.assertIn("import pandas as pd", get_code(1))
 
         with self.assertRaises(FileNotFoundError):
-            get_code("2")
+            get_code(2)
 
         with self.assertRaises(KeyError):
-            get_code("999")
+            get_code(999)
 
-    def test_list_and_search_filters(self) -> None:
-        all_items = list_codes()
+    def test_list_codes_prints_and_returns_dict(self) -> None:
+        stdout = io.StringIO()
+        with redirect_stdout(stdout):
+            all_items = list_codes()
         self.assertEqual(set(all_items.keys()), {"1", "2"})
         self.assertTrue(all_items["1"]["available"])
         self.assertFalse(all_items["2"]["available"])
+        self.assertIn("[1] Addition", stdout.getvalue())
 
-        by_tag = list_codes(tag="basics")
+        by_tag = list_codes(tag="basics", quiet=True)
         self.assertEqual(list(by_tag.keys()), ["1"])
 
-        by_category = list_codes(category="basic python")
+        by_category = list_codes(category="basic python", quiet=True)
         self.assertEqual(set(by_category.keys()), {"1", "2"})
 
         matches = search_codes("even")
         self.assertEqual(list(matches.keys()), ["2"])
+
+    def test_configure_remote_github_and_master_fallback(self) -> None:
+        remote_index = {
+            "1": {
+                "name": "Demo",
+                "description": "Remote snippet",
+                "category": "Demo",
+                "file": "codes/demo 1.py",
+            }
+        }
+        seen_urls: list[str] = []
+
+        def fake_urlopen(request, timeout=15.0):
+            url = request.full_url
+            seen_urls.append(url)
+            if "/main/index.json" in url:
+                raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+            if "/master/index.json" in url:
+                return _FakeResponse(json.dumps(remote_index))
+            if "/master/codes/demo%201.py" in url:
+                return _FakeResponse("print('from github')\n")
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+
+        cfg = configure(username="Yuvaaaa02", repository="my-code-library")
+        self.assertEqual(cfg["username"], "Yuvaaaa02")
+        self.assertEqual(cfg["repository"], "my-code-library")
+
+        with patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            stdout = io.StringIO()
+            with redirect_stdout(stdout):
+                entries = list_codes()
+            self.assertIn("[1] Demo", stdout.getvalue())
+            self.assertEqual(list(entries.keys()), ["1"])
+            self.assertEqual(get_config()["branch"], "master")
+
+            code = get_code(1)
+            self.assertEqual(code, "print('from github')\n")
+
+            with tempfile.TemporaryDirectory() as tmp:
+                exported = export_codes(tmp)
+                self.assertIn("index.json", exported["exported"])
+                self.assertIn("codes/demo 1.py", exported["exported"])
+                self.assertEqual(
+                    (Path(tmp) / "codes" / "demo 1.py").read_text(encoding="utf-8"),
+                    "print('from github')\n",
+                )
+
+        self.assertEqual(
+            seen_urls[0],
+            "https://raw.githubusercontent.com/Yuvaaaa02/my-code-library/main/index.json",
+        )
+
+    def test_configure_validation(self) -> None:
+        with self.assertRaises(ValueError):
+            configure(username="bad/user", repository="repo")
+        with self.assertRaises(ValueError):
+            configure(username="user", repository="")
 
     def test_path_traversal_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -63,7 +145,7 @@ class MyCodesTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 get_code("bad", data_root=tmp_path)
 
-    def test_export_codes(self) -> None:
+    def test_export_codes_local(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp) / "out"
             first = export_codes(dest)
@@ -99,13 +181,6 @@ class MyCodesTests(unittest.TestCase):
                 rc = main(["get", "1", "--out", str(out_file)])
             self.assertEqual(rc, 0)
             self.assertTrue(out_file.is_file())
-
-            export_dir = Path(tmp) / "bundle"
-            stdout = io.StringIO()
-            with redirect_stdout(stdout):
-                rc = main(["export", "--dir", str(export_dir)])
-            self.assertEqual(rc, 0)
-            self.assertTrue((export_dir / "codes" / "1.py").is_file())
 
         stderr = io.StringIO()
         with redirect_stderr(stderr):

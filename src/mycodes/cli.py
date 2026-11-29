@@ -1,4 +1,4 @@
-"""Command-line interface for retrieving bundled code snippets."""
+"""Command-line interface for retrieving bundled or GitHub-hosted code snippets."""
 
 from __future__ import annotations
 
@@ -7,8 +7,9 @@ import sys
 from pathlib import Path
 from typing import Sequence
 
-from my_codes import __version__
-from my_codes.retriever import (
+from mycodes import __version__
+from mycodes.retriever import (
+    configure,
     export_codes,
     get_code,
     get_data_root,
@@ -23,13 +24,14 @@ def _print_entries(entries: dict[str, dict]) -> None:
         return
 
     for code_id, meta in entries.items():
-        status = "available" if meta.get("available") else "missing file"
+        status = meta.get("available")
+        status_label = "" if status is None else (" [available]" if status else " [missing file]")
         name = meta.get("name", "")
         category = meta.get("category", "")
         file_rel = meta.get("file", "")
         desc = meta.get("description", "")
         tags = ", ".join(str(t) for t in meta.get("tags", []))
-        print(f"[{code_id}] {name} ({category}) - {file_rel} [{status}]")
+        print(f"[{code_id}] {name} ({category}) - {file_rel}{status_label}")
         if desc:
             print(f"    {desc}")
         if tags:
@@ -38,14 +40,17 @@ def _print_entries(entries: dict[str, dict]) -> None:
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="my-codes",
-        description="Retrieve indexed code snippets bundled via pip install.",
+        prog="mycodes",
+        description="Retrieve indexed code snippets from bundled data or GitHub.",
     )
     parser.add_argument(
         "--version",
         action="version",
         version=f"%(prog)s {__version__}",
     )
+    parser.add_argument("--user", help="GitHub username to fetch snippets from.")
+    parser.add_argument("--repo", help="GitHub repository name to fetch snippets from.")
+    parser.add_argument("--branch", help="GitHub branch name (default: main).")
 
     subparsers = parser.add_subparsers(dest="command", required=True)
 
@@ -66,7 +71,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
     export_parser = subparsers.add_parser(
         "export",
-        help="Export bundled codes and index.json to a directory.",
+        help="Export bundled or remote codes and index.json to a directory.",
     )
     export_parser.add_argument(
         "--dir",
@@ -91,17 +96,22 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Entry point for the ``my-codes`` CLI."""
+    """Entry point for the ``mycodes`` / ``my-codes`` CLI."""
     parser = _build_parser()
     args = parser.parse_args(argv)
 
     try:
+        if args.user or args.repo:
+            if not (args.user and args.repo):
+                parser.error("Both --user and --repo must be provided together.")
+            configure(username=args.user, repository=args.repo, branch=args.branch)
+
         if args.command == "list":
-            _print_entries(list_codes(category=args.category, tag=args.tag))
+            _print_entries(list_codes(category=args.category, tag=args.tag, quiet=True))
             return 0
 
         if args.command == "search":
-            _print_entries(search_codes(args.query))
+            _print_entries(search_codes(args.query, quiet=True))
             return 0
 
         if args.command == "get":
@@ -132,7 +142,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.command == "path":
             print(get_data_root())
             return 0
-    except (FileNotFoundError, KeyError, ValueError) as exc:
+    except (ConnectionError, FileNotFoundError, KeyError, RuntimeError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
 

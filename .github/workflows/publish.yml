@@ -38,8 +38,9 @@ jobs:
           python -m venv /tmp/smoke-venv
           /tmp/smoke-venv/bin/pip install dist/*.whl
           cd /tmp
-          /tmp/smoke-venv/bin/my-codes list
-          /tmp/smoke-venv/bin/my-codes get 1
+          /tmp/smoke-venv/bin/python -c "from mycodes import configure, get_code, list_codes; list_codes(); print(get_code(1))"
+          /tmp/smoke-venv/bin/mycodes list
+          /tmp/smoke-venv/bin/mycodes get 1
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -53,7 +54,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/my-codes-yashuus2817
+      url: https://pypi.org/p/my-codes01
     permissions:
       id-token: write
     steps:

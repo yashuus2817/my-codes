@@ -36,9 +36,10 @@ jobs:
           python -m venv /tmp/verify-venv
           /tmp/verify-venv/bin/pip install dist/*.whl
           cd /tmp
-          /tmp/verify-venv/bin/my-codes path
-          /tmp/verify-venv/bin/my-codes list
-          /tmp/verify-venv/bin/my-codes get 1
-          /tmp/verify-venv/bin/my-codes export --dir /tmp/exported-codes
+          /tmp/verify-venv/bin/python -c "from mycodes import configure, get_code, list_codes; list_codes(); print(get_code(1))"
+          /tmp/verify-venv/bin/mycodes path
+          /tmp/verify-venv/bin/mycodes list
+          /tmp/verify-venv/bin/mycodes get 1
+          /tmp/verify-venv/bin/mycodes export --dir /tmp/exported-codes
           test -f /tmp/exported-codes/index.json
           test -f /tmp/exported-codes/codes/1.py
