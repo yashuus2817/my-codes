@@ -1,0 +1,18 @@
+{
+  "1": {
+    "name": "Addition",
+    "description": "Addition of two numbers",
+    "category": "Basic Python",
+    "language": "python",
+    "tags": ["addition", "basics"],
+    "file": "codes/1.py"
+  },
+  "2": {
+    "name": "Even or Odd",
+    "description": "Check even or odd",
+    "category": "Basic Python",
+    "language": "python",
+    "tags": ["even", "odd"],
+    "file": "codes/2.py"
+  }
+}
