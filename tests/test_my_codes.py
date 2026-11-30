@@ -48,8 +48,9 @@ class MyCodesTests(unittest.TestCase):
 
         index = load_index()
         self.assertIn("1", index)
-        # All 9 entries should exist as files now
-        for code_id in range(1, 10):
+        # All indexed entries should exist as files now
+        expected_ids = [str(i) for i in range(1, 10)] + [str(i) for i in range(11, 19)]
+        for code_id in expected_ids:
             self.assertTrue(code_exists(code_id), f"Code {code_id} should exist")
 
         self.assertEqual(get_code(1), get_code("1"))
@@ -62,7 +63,8 @@ class MyCodesTests(unittest.TestCase):
         stdout = io.StringIO()
         with redirect_stdout(stdout):
             all_items = list_codes()
-        self.assertEqual(set(all_items.keys()), {str(i) for i in range(1, 10)})
+        expected_keys = {str(i) for i in range(1, 10)} | {str(i) for i in range(11, 19)}
+        self.assertEqual(set(all_items.keys()), expected_keys)
         for code_id in all_items:
             self.assertTrue(all_items[code_id]["available"])
         self.assertIn("[1] Student Performance", stdout.getvalue())
@@ -72,7 +74,7 @@ class MyCodesTests(unittest.TestCase):
         self.assertIn("3", by_tag)
 
         by_category = list_codes(category="ML Lab", quiet=True)
-        self.assertEqual(set(by_category.keys()), {str(i) for i in range(1, 10)})
+        self.assertEqual(set(by_category.keys()), expected_keys)
 
         matches = search_codes("clustering")
         self.assertIn("7", matches)
@@ -155,6 +157,7 @@ class MyCodesTests(unittest.TestCase):
             self.assertEqual(first["missing"], [])
             self.assertTrue((dest / "codes" / "1.py").is_file())
             self.assertTrue((dest / "codes" / "9.py").is_file())
+            self.assertTrue((dest / "codes" / "18.py").is_file())
 
             second = export_codes(dest, overwrite=False)
             self.assertEqual(second["exported"], [])

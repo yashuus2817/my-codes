@@ -1,10 +1,10 @@
 {
   "1": {
-    "name": "Student Performance - Data Loading",
-    "description": "Load and preview student performance dataset using pandas",
+    "name": "Student Performance - Data Loading & EDA",
+    "description": "Load, filter, summarize, and visualize student performance dataset using pandas",
     "category": "ML Lab",
     "language": "python",
-    "tags": ["pandas", "data-loading", "csv", "EDA"],
+    "tags": ["pandas", "data-loading", "csv", "EDA", "matplotlib"],
     "file": "codes/1.py"
   },
   "2": {
@@ -70,5 +70,69 @@
     "language": "python",
     "tags": ["time-series", "ARIMA", "forecasting", "statsmodels"],
     "file": "codes/9.py"
+  },
+  "11": {
+    "name": "Exp-2 (Notebook): Simple Linear Regression",
+    "description": "Simple linear regression with statsmodels OLS, P-P plot, residuals, Cook's distance, and accuracy metrics",
+    "category": "ML Lab",
+    "language": "python",
+    "tags": ["regression", "linear-regression", "statsmodels", "matplotlib"],
+    "file": "codes/11.py"
+  },
+  "12": {
+    "name": "Exp-3 (Notebook): Multiple Linear Regression",
+    "description": "Multiple linear regression on IPL and house price datasets with VIF, residual analysis, and leverage plots",
+    "category": "ML Lab",
+    "language": "python",
+    "tags": ["regression", "mlr", "vif", "statsmodels"],
+    "file": "codes/12.py"
+  },
+  "13": {
+    "name": "Exp-4 (Notebook): Logistic Regression",
+    "description": "Logistic regression classification on GermanCredit dataset with confusion matrix and ROC-AUC curve",
+    "category": "ML Lab",
+    "language": "python",
+    "tags": ["classification", "logistic-regression", "roc-auc", "statsmodels"],
+    "file": "codes/13.py"
+  },
+  "14": {
+    "name": "Exp-5 (Notebook): Decision Tree Classifier",
+    "description": "Decision tree classification on SAHeart dataset with confusion matrix and ROC-AUC evaluation",
+    "category": "ML Lab",
+    "language": "python",
+    "tags": ["classification", "decision-tree", "roc-auc", "sklearn"],
+    "file": "codes/14.py"
+  },
+  "15": {
+    "name": "Exp-6 (Notebook): Gradient Descent",
+    "description": "Gradient descent implementation from scratch on salary dataset with cost vs iterations plot",
+    "category": "ML Lab",
+    "language": "python",
+    "tags": ["gradient-descent", "optimization", "numpy", "matplotlib"],
+    "file": "codes/15.py"
+  },
+  "16": {
+    "name": "Exp-7 (Notebook): K-Means Clustering",
+    "description": "K-Means clustering (k=2) on Mall Customers dataset with StandardScaler and scatter plot",
+    "category": "ML Lab",
+    "language": "python",
+    "tags": ["clustering", "kmeans", "unsupervised", "sklearn"],
+    "file": "codes/16.py"
+  },
+  "17": {
+    "name": "Exp-8 (Notebook): Hierarchical Clustering",
+    "description": "Agglomerative clustering and Ward linkage dendrogram on Mall Customers dataset",
+    "category": "ML Lab",
+    "language": "python",
+    "tags": ["clustering", "hierarchical", "dendrogram", "scipy"],
+    "file": "codes/17.py"
+  },
+  "18": {
+    "name": "Exp-9 (Notebook): ARIMA Time Series",
+    "description": "ARIMA(1,1,1) demand forecasting on store dataset with actual vs forecast plot and AIC/BIC metrics",
+    "category": "ML Lab",
+    "language": "python",
+    "tags": ["time-series", "ARIMA", "forecasting", "statsmodels"],
+    "file": "codes/18.py"
   }
 }
