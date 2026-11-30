@@ -71,6 +71,14 @@
     "tags": ["time-series", "ARIMA", "forecasting", "statsmodels"],
     "file": "codes/9.py"
   },
+  "10": {
+    "name": "Exp-1 (Notebook): Student Performance EDA",
+    "description": "Exploratory data analysis, filtering, joins, normalization, and visualization on student performance dataset",
+    "category": "ML Lab",
+    "language": "python",
+    "tags": ["pandas", "EDA", "matplotlib", "csv"],
+    "file": "codes/10.py"
+  },
   "11": {
     "name": "Exp-2 (Notebook): Simple Linear Regression",
     "description": "Simple linear regression with statsmodels OLS, P-P plot, residuals, Cook's distance, and accuracy metrics",
