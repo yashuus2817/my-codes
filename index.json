@@ -142,5 +142,61 @@
     "language": "python",
     "tags": ["time-series", "ARIMA", "forecasting", "statsmodels"],
     "file": "codes/18.py"
+  },
+  "20": {
+    "name": "Python List Operations (Menu-Driven)",
+    "description": "Menu-driven program to display, search, replace, insert, append, delete, sort, reverse, count, min/max, and sum list elements",
+    "category": "Python",
+    "language": "python",
+    "tags": ["python", "list", "menu-driven", "basics"],
+    "file": "codes/20.py"
+  },
+  "21": {
+    "name": "SGPA and CGPA Calculator",
+    "description": "Calculate semester SGPA and cumulative CGPA from subject grades and credits",
+    "category": "Python",
+    "language": "python",
+    "tags": ["python", "sgpa", "cgpa", "calculator"],
+    "file": "codes/21.py"
+  },
+  "22": {
+    "name": "Python Array Operations (Menu-Driven)",
+    "description": "Menu-driven program using the array module for search, replace, insert, delete, sort, count, min/max, and concatenation",
+    "category": "Python",
+    "language": "python",
+    "tags": ["python", "array", "menu-driven", "basics"],
+    "file": "codes/22.py"
+  },
+  "23": {
+    "name": "NumPy 1-D & 2-D Array Arithmetic (Menu-Driven)",
+    "description": "Menu-driven NumPy program for 1-D and 2-D array addition, subtraction, multiplication, division, modulus, and exponentiation",
+    "category": "Python",
+    "language": "python",
+    "tags": ["numpy", "array", "arithmetic", "menu-driven"],
+    "file": "codes/23.py"
+  },
+  "24": {
+    "name": "NumPy Array Indexing and Slicing",
+    "description": "Examples of basic slicing, 2-D slicing, boolean indexing, and fancy indexing in NumPy",
+    "category": "Python",
+    "language": "python",
+    "tags": ["numpy", "indexing", "slicing", "arrays"],
+    "file": "codes/24.py"
+  },
+  "25": {
+    "name": "NumPy Mathematical and Statistical Functions",
+    "description": "NumPy operations including abs, sqrt, square, sum, mean, std, var, median, log, trig, and argmin/argmax",
+    "category": "Python",
+    "language": "python",
+    "tags": ["numpy", "math", "statistics", "trigonometry"],
+    "file": "codes/25.py"
+  },
+  "26": {
+    "name": "NumPy Wine Quality Dataset Operations",
+    "description": "21 NumPy indexing, slicing, filtering, aggregation, and reshaping operations on winequality-red.csv",
+    "category": "Python",
+    "language": "python",
+    "tags": ["numpy", "dataset", "slicing", "filtering"],
+    "file": "codes/26.py"
   }
 }
