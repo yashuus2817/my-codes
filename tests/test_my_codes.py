@@ -49,7 +49,7 @@ class MyCodesTests(unittest.TestCase):
         index = load_index()
         self.assertIn("1", index)
         # All indexed entries should exist as files now
-        expected_ids = [str(i) for i in range(1, 19)] + [str(i) for i in range(20, 27)]
+        expected_ids = [str(i) for i in range(1, 19)] + [str(i) for i in range(20, 35)]
         for code_id in expected_ids:
             self.assertTrue(code_exists(code_id), f"Code {code_id} should exist")
 
@@ -63,7 +63,7 @@ class MyCodesTests(unittest.TestCase):
         stdout = io.StringIO()
         with redirect_stdout(stdout):
             all_items = list_codes()
-        expected_keys = {str(i) for i in range(1, 19)} | {str(i) for i in range(20, 27)}
+        expected_keys = {str(i) for i in range(1, 19)} | {str(i) for i in range(20, 35)}
         self.assertEqual(set(all_items.keys()), expected_keys)
         for code_id in all_items:
             self.assertTrue(all_items[code_id]["available"])
@@ -159,6 +159,7 @@ class MyCodesTests(unittest.TestCase):
             self.assertTrue((dest / "codes" / "9.py").is_file())
             self.assertTrue((dest / "codes" / "18.py").is_file())
             self.assertTrue((dest / "codes" / "26.py").is_file())
+            self.assertTrue((dest / "codes" / "34.py").is_file())
 
             second = export_codes(dest, overwrite=False)
             self.assertEqual(second["exported"], [])

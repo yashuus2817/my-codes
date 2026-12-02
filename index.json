@@ -198,5 +198,69 @@
     "language": "python",
     "tags": ["numpy", "dataset", "slicing", "filtering"],
     "file": "codes/26.py"
+  },
+  "27": {
+    "name": "Pandas Series Operations",
+    "description": "Create, convert, perform arithmetic, compare, sort, reindex, filter, and map Pandas Series",
+    "category": "Python",
+    "language": "python",
+    "tags": ["pandas", "series", "basics", "data-analysis"],
+    "file": "codes/27.py"
+  },
+  "28": {
+    "name": "Creating and Displaying Pandas DataFrames",
+    "description": "Create DataFrames from dictionaries and nested dictionaries, transpose, and slice rows and columns",
+    "category": "Python",
+    "language": "python",
+    "tags": ["pandas", "dataframe", "basics", "data-analysis"],
+    "file": "codes/28.py"
+  },
+  "29": {
+    "name": "Pandas DataFrame Indexing and Slicing",
+    "description": "Set index, reindex with forward fill, loc/iloc slicing, filtering, arithmetic, and city weather stats",
+    "category": "Python",
+    "language": "python",
+    "tags": ["pandas", "dataframe", "indexing", "slicing"],
+    "file": "codes/29.py"
+  },
+  "30": {
+    "name": "Pandas Missing Values, CSV and Excel Files",
+    "description": "Handle NaN values with dropna/fillna/ffill/bfill and read CSV and Excel files in Pandas",
+    "category": "Python",
+    "language": "python",
+    "tags": ["pandas", "missing-values", "csv", "excel"],
+    "file": "codes/30.py"
+  },
+  "31": {
+    "name": "Python String Methods",
+    "description": "Demonstrate string methods including count, startswith, endswith, join, find, replace, strip, split, and case",
+    "category": "Python",
+    "language": "python",
+    "tags": ["python", "strings", "methods", "basics"],
+    "file": "codes/31.py"
+  },
+  "32": {
+    "name": "Pandas Concatenation and Merge",
+    "description": "Combine DataFrames with pd.concat and perform relational joins with pd.merge",
+    "category": "Python",
+    "language": "python",
+    "tags": ["pandas", "concat", "merge", "dataframe"],
+    "file": "codes/32.py"
+  },
+  "33": {
+    "name": "Data Visualization using Matplotlib",
+    "description": "Bar graph, pie chart, box plot, histogram, and scatter plot examples with Matplotlib",
+    "category": "Python",
+    "language": "python",
+    "tags": ["matplotlib", "visualization", "plots", "charts"],
+    "file": "codes/33.py"
+  },
+  "34": {
+    "name": "Iris Dataset Operations",
+    "description": "23 Pandas exploratory analysis, duplicates, missing values, sorting, and statistics operations on iris.csv",
+    "category": "Python",
+    "language": "python",
+    "tags": ["pandas", "iris", "EDA", "statistics"],
+    "file": "codes/34.py"
   }
 }
